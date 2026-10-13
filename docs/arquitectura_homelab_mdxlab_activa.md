@@ -237,6 +237,8 @@ Solo Nextcloud e Immich están publicados mediante Cloudflare Tunnel.
 
 El router no mantiene puertos reenviados hacia el Nodo 103; el acceso público a Nextcloud e Immich se realiza exclusivamente mediante Cloudflare Tunnel.
 
+`cloudflared` utiliza HTTP/2 sobre TCP para la conexión con Cloudflare; las rutas de Nextcloud e Immich permanecen sin cambios.
+
 ---
 
 ## 10. Servicios Docker y persistencia

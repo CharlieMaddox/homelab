@@ -99,6 +99,14 @@
 
 **Resultado:** Acceso LAN por HTTPS y monitor HTTP operativo en verde.
 
+### 2026-10 — Intermitencias del Cloudflare Tunnel
+
+**Problema:** Uptime Kuma registró timeouts, respuestas `502` y desconexiones simultáneas en los monitores públicos de Nextcloud e Immich.
+
+**Diagnóstico y resolución:** Los logs de `cloudflared` coincidieron con fallos de actividad y reconexiones QUIC. Se forzó HTTP/2 sobre TCP para la conexión del túnel, sin modificar los servicios de origen.
+
+**Resultado:** Las rutas se registraron correctamente mediante HTTP/2 y no se han repetido las intermitencias observadas.
+
 ### 2026-08 — Infraestructura de correo Stalwart + Brevo
 
 **Cambio:** Se implementó Stalwart como servidor SMTP central. Brevo fue elegido como relay externo después de evaluar otras alternativas; SMTP2GO se descartó por restricciones de verificación SMS para México.
