@@ -326,8 +326,10 @@ El router no mantiene puertos reenviados hacia el Nodo 103; el acceso público a
 | Integración | Homarr mediante página de estado de Uptime Kuma |
 | Alertas | Telegram verificado |
 | Monitor web de Pi-hole | HTTP GET a `http://pi.hole/admin/login`, cada 60 segundos; operativo |
-| Monitor de Immich | HTTP GET a `https://im.mdxlab.dev/api/server/ping`, cada 60 segundos; operativo por la ruta pública |
-| Monitor de Nextcloud | HTTP GET a `https://nc.mdxlab.dev/status.php`, cada 60 segundos; operativo por la ruta pública |
+| Monitor de Immich Internet | HTTP GET a `https://im.mdxlab.dev/api/server/ping`, cada 60 segundos; operativo por la ruta pública |
+| Monitor de Immich LAN | HTTP GET a `https://mi.mdxlab.dev/api/server/ping`, cada 60 segundos; operativo por la ruta LAN |
+| Monitor de Nextcloud Internet | HTTP GET a `https://nc.mdxlab.dev/status.php`, cada 60 segundos; operativo por la ruta pública |
+| Monitor de Nextcloud LAN | HTTP GET a `https://cd.mdxlab.dev/status.php`, cada 60 segundos; operativo por la ruta LAN |
 | Monitor de Homarr | HTTP GET a `https://hr.mdxlab.dev`, cada 60 segundos; operativo en LAN con validación TLS |
 | Monitor de Vaultwarden | HTTP GET a `https://vw.mdxlab.dev/alive`, cada 60 segundos; operativo en LAN con validación TLS |
 | Monitor de FileBrowser Quantum | HTTP GET a `https://fl.mdxlab.dev`, cada 60 segundos; operativo en LAN con validación TLS |
@@ -336,7 +338,7 @@ El router no mantiene puertos reenviados hacia el Nodo 103; el acceso público a
 | Monitor de Wallos | HTTP GET a `https://wl.mdxlab.dev/login.php`, cada 60 segundos; operativo en LAN con validación TLS |
 | DNS | Sin override en Compose; resolución de `pi.hole` a `192.168.0.102` verificada desde el contenedor |
 
-La migración desde Uptime Kuma `1.23.17` a `2.5.3` se completó correctamente. Se mantiene un único monitor por servicio. Jellyfin no está desplegado en esta infraestructura; su monitor heredado permanece pausado.
+La migración desde Uptime Kuma `1.23.17` a `2.5.3` se completó correctamente. Immich y Nextcloud tienen monitores separados para las rutas LAN y pública; los demás servicios mantienen un único monitor. Jellyfin no está desplegado en esta infraestructura; su monitor heredado permanece pausado.
 
 ### Vaultwarden
 

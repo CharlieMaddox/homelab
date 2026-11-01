@@ -67,7 +67,7 @@ El estado de cada bloque se mantiene pendiente mientras exista alguna tarea o su
 
 | Mejora | Estado | Nota |
 |---|---|---|
-| Actualizar monitores de Uptime Kuma | Completado | Todos los monitores activos en verde, con un único monitor por servicio. MariaDB conserva su monitor; Nextcloud e Immich se comprueban por la ruta pública y las demás interfaces web por LAN. Jellyfin no está desplegado y su monitor permanece pausado. |
+| Actualizar monitores de Uptime Kuma | Completado | Todos los monitores activos en verde. Immich y Nextcloud se comprueban mediante monitores separados por las rutas pública y LAN; las demás interfaces web se comprueban por LAN. MariaDB conserva su monitor y Jellyfin no está desplegado, por lo que su monitor permanece pausado. |
 
 ---
 
@@ -95,7 +95,7 @@ El estado de cada bloque se mantiene pendiente mientras exista alguna tarea o su
 
 **Cambio:** Se actualizó Uptime Kuma de `1.23.17` a `2.5.3`, se habilitó su acceso LAN mediante `uk.mdxlab.dev` y se integró con Homarr.
 
-**Resultado:** Servicio operativo con alertas de Telegram verificadas. La sustitución de monitores heredados por los servicios actuales del homelab permanece pendiente.
+**Resultado:** Servicio operativo con alertas de Telegram verificadas y monitores actualizados para los servicios actuales del homelab.
 
 ### 2026-10 — Resolución DNS de Pi-hole desde Uptime Kuma
 
@@ -104,6 +104,12 @@ El estado de cada bloque se mantiene pendiente mientras exista alguna tarea o su
 **Resolución:** Se recreó únicamente el contenedor de Uptime Kuma, sin añadir un DNS explícito al Compose.
 
 **Resultado:** Resolución de `pi.hole` a `192.168.0.102` verificada y monitor HTTP operativo mediante el nombre local.
+
+### 2026-10 — Monitores LAN de Immich y Nextcloud
+
+**Cambio:** Se añadieron monitores LAN para Immich (`mi.mdxlab.dev`) y Nextcloud (`cd.mdxlab.dev`), manteniendo los monitores de sus rutas públicas.
+
+**Resultado:** Uptime Kuma distingue entre la disponibilidad interna de cada servicio y la disponibilidad de sus rutas públicas mediante Cloudflare Tunnel.
 
 ### 2026-10 — TLS SMTP de Vaultwarden y Stalwart
 
