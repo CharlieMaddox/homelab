@@ -16,6 +16,24 @@
 | 7 | Evaluar servicios anteriores | ⏳ Pendiente | Revisar Jellyfin, Jellyseerr, Sonarr, Transmission, Kavita, Calibre, Firefly III y otros; Wallos se mantiene activo |
 | 8 | Backups | ⏳ Pendiente | Diseñar estrategia de respaldo, retención y restauración |
 
+### Referencias de seguimiento en `tudo`
+
+Las referencias combinan el nombre o archivo de la lista de `tudo` con el UUID de la tarea o subtarea. `tudo` no utiliza un UUID independiente para cada lista. Un bloque puede incluir varias referencias cuando sus actividades están distribuidas en distintas listas. Las referencias de mantenimiento no reabren un bloque histórico ya completado; solo las tareas explícitamente vinculadas al alcance del bloque determinan su cierre.
+
+| Bloque | Tipo | Lista en `tudo` | UUID de tarea o subtarea |
+|---:|---|---|---|
+| 0 — FileBrowser Quantum | Mantenimiento | `docker-updates.json` | `d19e0791-126c-48e3-bf63-9bd80bd7b3ee` |
+| 1 — Homarr | Mantenimiento | `docker-updates.json` | `6256e1ed-6187-429a-854d-1dded003ff10` |
+| 2 — Vaultwarden | Mantenimiento | `docker-updates.json` | `0aa1bf62-2cd9-4b79-abba-61e844e43916` |
+| 3 — Stalwart / correo central | Mantenimiento | `docker-updates.json` | `8f2b84e5-3e65-493a-a9e8-159fe5ba5c11` |
+| 4 — Uptime Kuma | Operación | `operacion-homelab-mdxlab.json` | tarea `bfe15a40-8116-41ac-8f25-49cee18ea42f`; subtarea `4bf06697-298a-46fa-8421-8fbf0cfbc19d` |
+| 5 — Hardening / seguridad | Cierre del bloque | `hardening-estabilidad-homelab-mdxlab.json` | `bc3e27b1-f45c-4d31-87ad-5a1494c31206` |
+| 6 — Monitorización de hardware | Cierre del bloque | Pendiente de lista específica | Crear referencia antes de iniciar el bloque |
+| 7 — Evaluar servicios anteriores | Cierre del bloque | Pendiente de lista específica | Crear referencia antes de iniciar el bloque |
+| 8 — Backups | Cierre del bloque | `hardening-estabilidad-homelab-mdxlab.json` | `601d05e7-6ae7-43bd-9ccf-32c7b31b1eea` |
+
+El estado de cada bloque se mantiene pendiente mientras exista alguna tarea o subtarea vinculada sin finalizar. Solo se marcará como completado después de cerrar todas las referencias aplicables y validar el resultado.
+
 ---
 
 ## 2. Mejoras identificadas

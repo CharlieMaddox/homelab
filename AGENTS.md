@@ -20,6 +20,14 @@ Este archivo define las reglas que deben seguir los agentes al analizar o modifi
 
 La documentación principal se encuentra en `docs/`.
 
+### Planes de trabajo en `tudo`
+
+Toda actividad de desarrollo, mantenimiento, hardening o infraestructura debe registrarse en `tudo` antes de ejecutarse. La documentación del repositorio debe referenciar el nombre o archivo de la lista y el UUID de la tarea o subtarea relacionada. `tudo` no utiliza un UUID independiente para cada lista.
+
+Un bloque del roadmap puede depender de tareas distribuidas en varias listas de `tudo`. No marcar un bloque como completado hasta que todas sus tareas y subtareas vinculadas hayan finalizado y el resultado haya sido validado.
+
+`tudo` conserva el seguimiento de actividades; `README.md`, la arquitectura activa y el roadmap documentan el contexto y el estado final confirmado. No utilizar la documentación Markdown como sustituto del seguimiento de tareas.
+
 ### Arquitectura activa
 
 `docs/arquitectura_homelab_mdxlab_activa.md`

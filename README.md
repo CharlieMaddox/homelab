@@ -145,6 +145,14 @@ Contiene:
 
 El histórico se mantiene deliberadamente breve para conservar únicamente conocimiento reutilizable.
 
+### Planes de trabajo y seguimiento
+
+Todos los planes de trabajo del homelab se gestionan en `tudo`. Cada plan se organiza como una lista de tareas y puede contener tareas de varias sesiones, conservando el seguimiento de actividades pendientes, en progreso y completadas.
+
+El roadmap mantiene la referencia de `tudo` de cada bloque mediante el nombre o archivo de la lista y el UUID de la tarea o subtarea relacionada. `tudo` no utiliza un UUID independiente para cada lista. Un bloque puede tener referencias a varias listas de `tudo` cuando incluye temas diferentes.
+
+El estado de un bloque se considera `Completado` únicamente cuando todas las tareas y subtareas vinculadas a ese bloque, aunque estén distribuidas en varias listas, han finalizado y el resultado ha sido validado. La documentación Markdown resume el estado final; `tudo` conserva el seguimiento de trabajo.
+
 ### Instrucciones para agentes
 
 ```text
