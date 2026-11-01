@@ -84,8 +84,8 @@ homelab/
 ├── AGENTS.md
 ├── README.md
 ├── docs/
-│   ├── arquitectura_homelab_mdxlab_activa.md
-│   └── roadmap_historico_homelab_mdxlab_nuevo.md
+│   ├── arquitectura_activa.md
+│   └── roadmap_historico.md
 │
 ├── cloudflare/
 ├── filebrowser-quantum/
@@ -109,7 +109,7 @@ Los directorios de servicios contienen principalmente sus definiciones Docker Co
 ### Arquitectura activa
 
 ```text
-docs/arquitectura_homelab_mdxlab_activa.md
+docs/arquitectura_activa.md
 ```
 
 Es la referencia del **estado funcional vigente** de MDXLAB.
@@ -132,7 +132,7 @@ Incluye:
 ### Roadmap e histórico
 
 ```text
-docs/roadmap_historico_homelab_mdxlab_nuevo.md
+docs/roadmap_historico.md
 ```
 
 Contiene:

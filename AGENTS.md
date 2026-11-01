@@ -30,7 +30,7 @@ Un bloque del roadmap puede depender de tareas distribuidas en varias listas de 
 
 ### Arquitectura activa
 
-`docs/arquitectura_homelab_mdxlab_activa.md`
+`docs/arquitectura_activa.md`
 
 Representa el **estado funcional vigente** del homelab.
 
@@ -40,7 +40,7 @@ No utilizar este documento como bitácora. Cuando una mejora pase a formar parte
 
 ### Roadmap e histórico
 
-`docs/roadmap_historico_homelab_mdxlab_nuevo.md`
+`docs/roadmap_historico.md`
 
 Contiene mejoras pendientes, tareas en progreso, decisiones técnicas relevantes e incidencias que aporten conocimiento reutilizable.
 
@@ -165,7 +165,7 @@ Cuando se complete una mejora:
 
 1. modificar la configuración correspondiente;
 2. validar que funciona;
-3. actualizar `docs/arquitectura_homelab_mdxlab_activa.md` con el estado final;
+3. actualizar `docs/arquitectura_activa.md` con el estado final;
 4. actualizar el roadmap;
 5. añadir una entrada histórica breve solo si aporta conocimiento reutilizable.
 
