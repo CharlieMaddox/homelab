@@ -63,6 +63,13 @@ El estado de cada bloque se mantiene pendiente mientras exista alguna tarea o su
 | Revisar SSD adicional de ~500 GB | Pendiente |
 | Evaluar Raspberry Pi / mini-PC / ThinkCentre para futuras funciones | Pendiente |
 
+### Red y perímetro
+
+| Mejora | Estado | Referencia |
+|---|---|---|
+| Revisión de redirecciones, UPnP y administración WAN | Completado | `hardening-estabilidad-homelab-mdxlab.json`; tarea `0bfb599b-1d92-4529-97d3-fdc2c516fb26` |
+| Eventos WAN y decisión sobre sustitución de red | Completado; implementación futura | El registro WAN estaba deshabilitado; se decidió posponer la sustitución del router, switch y cableado |
+
 ### Monitorización de servicios
 
 | Mejora | Estado | Nota |
@@ -166,6 +173,18 @@ El estado de cada bloque se mantiene pendiente mientras exista alguna tarea o su
 **Resolución:** Tras descartar un fallo evidente de Docker/userland, se actualizó el BIOS de la MSI B460M PRO de `1.20` a `1.B2`. Después del update fue necesario desactivar Secure Boot para recuperar el arranque normal de Debian.
 
 **Resultado:** Pruebas posteriores de `reboot` y `poweroff`, incluida una tras una sesión prolongada, finalizaron correctamente. Se mantiene en observación.
+
+### 2026-11 — Revisión del perímetro de red
+
+**Cambio:** Se revisaron los routers del ISP y Steren, sus redirecciones, DMZ,
+UPnP, administración WAN e IPv6. Se reservó la dirección `192.168.100.4` para
+la WAN del Steren.
+
+**Resultado:** El ISP utiliza CGNAT y no reenvía puertos hacia el Steren. El
+Steren no presenta exposición pública IPv4 confirmada; UPnP quedó deshabilitado
+en el Steren y se conservaron las redirecciones internas existentes. El
+registro WAN del ISP estaba deshabilitado y la sustitución del hardware de red
+se pospone como mejora futura.
 
 ---
 

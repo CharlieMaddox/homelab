@@ -89,7 +89,8 @@ flowchart TB
 ```mermaid
 flowchart TB
     internet[Internet] --> modem[Modem ISP]
-    modem --> router[Steren AC1200]
+    modem --> isp_router[Router ISP<br/>LAN 192.168.100.1<br/>CGNAT IPv4]
+    isp_router -->|WAN 192.168.100.4| router[Steren AC1200<br/>LAN 192.168.0.1]
     router --> switch[TP-Link TL-SF1005D<br/>10/100 Mbps]
     switch -->|100 Mbps| nodo102[Nodo 102]
     switch -->|100 Mbps| nodo103[Nodo 103]
@@ -97,6 +98,32 @@ flowchart TB
 ```
 
 El `TL-SF1005D` limita actualmente el segmento cableado a **100 Mbps**.
+
+El router del ISP utiliza CGNAT para IPv4 y no mantiene reglas de DMZ ni de
+reenvío de puertos hacia el Steren. La dirección WAN `192.168.100.4` está
+reservada en el DHCP del ISP. IPv6 está habilitado en la LAN del ISP, pero
+permanece deshabilitado en el Steren y no se utiliza para el homelab.
+
+El registro del router del ISP está deshabilitado, por lo que no existe un
+histórico WAN disponible para revisar.
+
+El Steren mantiene el firewall habilitado, con DMZ, DDNS, administración web
+remota y UPnP deshabilitados. El router del ISP mantiene UPnP habilitado para
+dispositivos del operador; los mapeos observados correspondían a equipos
+identificados como `STB totalplay` y clientes `libminiupnpc`.
+
+### Redirecciones del Steren
+
+Estas reglas permiten acceso desde la red WAN del Steren (`192.168.100.0/24`)
+hacia servicios de la LAN del homelab. No constituyen exposición pública
+porque el router del ISP usa CGNAT y no reenvía esos puertos hacia el Steren.
+
+| IP interna | Puerto interno | Puerto externo | Protocolo |
+|---|---:|---:|---|
+| `192.168.0.102` | `22` | `22` | TCP y UDP |
+| `192.168.0.102` | `53` | `53` | TCP y UDP |
+| `192.168.0.103` | `80` | `80` | TCP y UDP |
+| `192.168.0.103` | `8450` | `8450` | TCP y UDP |
 
 ---
 
@@ -181,6 +208,11 @@ flowchart LR
 
 > **Principio de diseño:** cada FQDN tiene una única ruta de resolución. Los nombres LAN usan Pi-hole; los nombres públicos usan Cloudflare.
 
+Los clientes conectados a la LAN del Steren reciben Pi-hole (`192.168.0.102`)
+mediante DHCP. Los clientes conectados directamente al router del ISP reciben
+el DNS automático del operador, ya que su firmware no permite definir un DNS
+personalizado por DHCP.
+
 ---
 
 ## 7. Certificados y autenticación de dominio
@@ -240,7 +272,10 @@ El túnel `homelab` se ejecuta mediante `cloudflared` en Docker sobre el Nodo 10
 
 Solo Nextcloud e Immich están publicados mediante Cloudflare Tunnel.
 
-El router no mantiene puertos reenviados hacia el Nodo 103; el acceso público a Nextcloud e Immich se realiza exclusivamente mediante Cloudflare Tunnel.
+El router del ISP no mantiene puertos reenviados hacia el Steren. El Steren sí
+mantiene reglas de acceso desde su WAN hacia los puertos `80` y `8450` del Nodo
+103; el acceso público a Nextcloud e Immich se realiza exclusivamente mediante
+Cloudflare Tunnel.
 
 `cloudflared` utiliza HTTP/2 sobre TCP para la conexión con Cloudflare; las rutas de Nextcloud e Immich permanecen sin cambios.
 
