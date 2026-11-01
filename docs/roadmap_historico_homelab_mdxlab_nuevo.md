@@ -99,6 +99,18 @@
 
 **Resultado:** Acceso LAN por HTTPS y monitor HTTP operativo en verde.
 
+### 2026-10 — Acceso HTTPS a Pi-hole
+
+**Cambio:** Se añadió `pihole.mdxlab.dev` como acceso LAN al WebUI de Pi-hole mediante Nginx Proxy Manager.
+
+**Resultado:** Nginx Proxy Manager termina TLS en `443` con el certificado wildcard y reenvía por HTTP a Pi-hole en `192.168.0.102:80`.
+
+### 2026-10 — Recuperación del Query Log de Pi-hole
+
+**Problema:** El Query Log devolvía `Requested cursor is invalid`; FTL no podía inicializar correctamente la base histórica por una migración incompleta de `pihole-FTL.db`.
+
+**Resolución:** Se detuvo FTL, se conservaron la base antigua y su journal como respaldo, y FTL creó una base histórica nueva al iniciar. El Query Log volvió a funcionar.
+
 ### 2026-10 — Intermitencias del Cloudflare Tunnel
 
 **Problema:** Uptime Kuma registró timeouts, respuestas `502` y desconexiones simultáneas en los monitores públicos de Nextcloud e Immich.

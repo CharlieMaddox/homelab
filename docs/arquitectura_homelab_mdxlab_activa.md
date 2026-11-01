@@ -21,6 +21,7 @@ flowchart TB
         npm --> vaultwarden[Vaultwarden]
         npm --> stalwart[Stalwart]
         npm --> wallos[Wallos]
+        npm --> pihole_web[Pi-hole WebUI]
     end
 
     subgraph Publico[Acceso público]
@@ -114,6 +115,7 @@ El `TL-SF1005D` limita actualmente el segmento cableado a **100 Mbps**.
 | Vaultwarden | `vw.mdxlab.dev` | — | Solo LAN |
 | Stalwart | `stt.mdxlab.dev` | — | Solo LAN |
 | Wallos | `wl.mdxlab.dev` | — | Solo LAN |
+| Pi-hole | `pihole.mdxlab.dev` | — | Solo LAN |
 
 Los dominios públicos `nc.mdxlab.dev` e `im.mdxlab.dev` **no tienen override DNS local en Pi-hole**.
 
@@ -172,6 +174,7 @@ flowchart LR
 | `vw.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `stt.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `wl.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
+| `pihole.mdxlab.dev` | `192.168.0.103` vía Pi-hole; Nginx Proxy Manager reenvía a `192.168.0.102:80` |
 | `mail.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `nc.mdxlab.dev` | DNS público de Cloudflare |
 | `im.mdxlab.dev` | DNS público de Cloudflare |
@@ -219,8 +222,10 @@ mdxlab.dev
 | `vw.mdxlab.dev` | Vaultwarden | HTTP | `192.168.0.103:8222` |
 | `stt.mdxlab.dev` | Stalwart WebUI | HTTP | `192.168.0.103:8080` |
 | `wl.mdxlab.dev` | Wallos | HTTP | `192.168.0.103:8282` |
+| `pihole.mdxlab.dev` | Pi-hole WebUI | HTTP | `192.168.0.102:80` |
 
 > Immich en `2283` utiliza HTTP. Nextcloud utiliza HTTPS en `8450`.
+> Pi-hole se publica únicamente dentro de la LAN mediante `pihole.mdxlab.dev`; Nginx Proxy Manager termina TLS en `443` y reenvía por HTTP al Nodo 102 en `80`.
 
 ---
 
@@ -450,6 +455,7 @@ flowchart TB
         npm --> uptime_kuma[Uptime Kuma]
         npm --> vaultwarden[Vaultwarden]
         npm --> stalwart[Stalwart]
+        npm --> pihole_web[Pi-hole WebUI]
     end
 
     subgraph INTERNET
