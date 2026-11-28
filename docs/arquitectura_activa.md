@@ -18,6 +18,7 @@ flowchart TB
         npm --> filebrowser[FileBrowser Quantum]
         npm --> homarr[Homarr]
         npm --> uptime_kuma[Uptime Kuma]
+        npm --> jellyfin[Jellyfin]
         npm --> vaultwarden[Vaultwarden]
         npm --> stalwart[Stalwart]
         npm --> wallos[Wallos]
@@ -69,6 +70,7 @@ flowchart TB
 |  | FileBrowser Quantum |
 |  | Homarr |
 |  | Uptime Kuma |
+|  | Jellyfin (`8096`) |
 |  | Vaultwarden |
 |  | Stalwart |
 |  | Wallos (`8282`) |
@@ -139,6 +141,7 @@ porque el router del ISP usa CGNAT y no reenvía esos puertos hacia el Steren.
 | FileBrowser Quantum | `fl.mdxlab.dev` | — | Solo LAN |
 | Homarr | `hr.mdxlab.dev` | — | Solo LAN |
 | Uptime Kuma | `uk.mdxlab.dev` | — | Solo LAN |
+| Jellyfin | `jf.mdxlab.dev` | — | Solo LAN |
 | Vaultwarden | `vw.mdxlab.dev` | — | Solo LAN |
 | Stalwart | `stt.mdxlab.dev` | — | Solo LAN |
 | Wallos | `wl.mdxlab.dev` | — | Solo LAN |
@@ -198,6 +201,7 @@ flowchart LR
 | `fl.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `hr.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `uk.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
+| `jf.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `vw.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `stt.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
 | `wl.mdxlab.dev` | `192.168.0.103` vía Pi-hole |
@@ -251,6 +255,7 @@ mdxlab.dev
 | `fl.mdxlab.dev` | FileBrowser Quantum | Configurado | Host port según despliegue |
 | `hr.mdxlab.dev` | Homarr | HTTP | `192.168.0.103:7575` |
 | `uk.mdxlab.dev` | Uptime Kuma | HTTP | `192.168.0.103:3001` |
+| `jf.mdxlab.dev` | Jellyfin | HTTP | `192.168.0.103:8096` |
 | `vw.mdxlab.dev` | Vaultwarden | HTTP | `192.168.0.103:8222` |
 | `stt.mdxlab.dev` | Stalwart WebUI | HTTP | `192.168.0.103:8080` |
 | `wl.mdxlab.dev` | Wallos | HTTP | `192.168.0.103:8282` |
@@ -290,6 +295,7 @@ Cloudflare Tunnel.
 | FileBrowser Quantum | `~/homelab/filebrowser/` | `/mnt/hdd/data_services/filebrowser/` | Según Compose |
 | Homarr | `~/homelab/homarr/` | `/mnt/hdd/data_services/homarr/appdata/` | `7575` |
 | Uptime Kuma | `~/homelab/uptime-kuma/` | `/mnt/hdd/data_services/uptime-kuma/` | `3001` |
+| Jellyfin | `~/homelab/jellyfin/` | `/mnt/hdd/data_services/jellyfin/config/`, `/mnt/hdd/data_services/jellyfin/cache/` y `/mnt/hdd/media` | `8096` |
 | Vaultwarden | `~/homelab/vaultwarden/` | `/mnt/hdd/data_services/vaultwarden/` | `8222` |
 | Stalwart | `~/homelab/stalwart/` | `/mnt/hdd/data_services/stalwart/config/` y `/mnt/hdd/data_services/stalwart/data/` | `465` y `8080`; `587` no publicado en el host |
 | Wallos | `~/homelab/wallos/` | `/mnt/hdd/data_services/wallos/db/` y `/mnt/hdd/data_services/wallos/logos/` | `8282` |
@@ -305,6 +311,8 @@ Cloudflare Tunnel.
 | FileBrowser Quantum | Persistencia | `/mnt/hdd/data_services/filebrowser/` |
 | Homarr | Appdata | `/mnt/hdd/data_services/homarr/appdata/` |
 | Uptime Kuma | Datos y configuración | `/mnt/hdd/data_services/uptime-kuma/` |
+| Jellyfin | Configuración y caché | `/mnt/hdd/data_services/jellyfin/config/` y `/mnt/hdd/data_services/jellyfin/cache/` |
+| Jellyfin | Biblioteca multimedia | `/mnt/hdd/media` montada en solo lectura |
 | Vaultwarden | Datos | `/mnt/hdd/data_services/vaultwarden/` |
 | Stalwart | Configuración | `/mnt/hdd/data_services/stalwart/config/` |
 | Stalwart | Datos | `/mnt/hdd/data_services/stalwart/data/` |
@@ -348,6 +356,18 @@ Cloudflare Tunnel.
 | Persistencia | `/mnt/hdd/data_services/wallos/db/` y `/mnt/hdd/data_services/wallos/logos/` |
 | Proyecto | `~/homelab/wallos/` |
 
+### Jellyfin
+
+| Parámetro | Valor |
+|---|---|
+| Imagen | `jellyfin/jellyfin` |
+| Contenedor | `jellyfin` |
+| Puerto | `8096` |
+| Acceso | `jf.mdxlab.dev` — solo LAN |
+| Persistencia | `/mnt/hdd/data_services/jellyfin/config/` y `/mnt/hdd/data_services/jellyfin/cache/` |
+| Biblioteca multimedia | `/mnt/hdd/media`, montada como solo lectura en `/media` |
+| Proyecto | `~/homelab/jellyfin/` |
+
 ### Uptime Kuma
 
 | Parámetro | Valor |
@@ -373,7 +393,7 @@ Cloudflare Tunnel.
 | Monitor de Wallos | HTTP GET a `https://wl.mdxlab.dev/login.php`, cada 60 segundos; operativo en LAN con validación TLS |
 | DNS | Sin override en Compose; resolución de `pi.hole` a `192.168.0.102` verificada desde el contenedor |
 
-La migración desde Uptime Kuma `1.23.17` a `2.5.3` se completó correctamente. Immich y Nextcloud tienen monitores separados para las rutas LAN y pública; los demás servicios mantienen un único monitor. Jellyfin no está desplegado en esta infraestructura; su monitor heredado permanece pausado.
+La migración desde Uptime Kuma `1.23.17` a `2.5.3` se completó correctamente. Immich y Nextcloud tienen monitores separados para las rutas LAN y pública; los demás servicios mantienen un único monitor. Jellyfin está desplegado mediante `jf.mdxlab.dev` solo en LAN; su monitor heredado permanece pausado.
 
 ### Vaultwarden
 
@@ -490,6 +510,7 @@ flowchart TB
         npm --> filebrowser[FileBrowser Quantum]
         npm --> homarr[Homarr]
         npm --> uptime_kuma[Uptime Kuma]
+        npm --> jellyfin[Jellyfin]
         npm --> vaultwarden[Vaultwarden]
         npm --> stalwart[Stalwart]
         npm --> pihole_web[Pi-hole WebUI]

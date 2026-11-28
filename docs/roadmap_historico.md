@@ -13,7 +13,7 @@
 | 4 | Uptime Kuma | ✅ Completado | Monitorear disponibilidad de servicios |
 | 5 | Hardening / seguridad | ⏳ Pendiente | Revisar SSH, firewall, Docker, NPM/Cloudflare, usuarios y permisos |
 | 6 | Monitorización de hardware | ⏳ Pendiente | CPU, RAM, temperaturas, SMART, almacenamiento y red |
-| 7 | Evaluar servicios anteriores | ⏳ Pendiente | Revisar Jellyfin, Jellyseerr, Sonarr, Transmission, Kavita, Calibre, Firefly III y otros; Wallos se mantiene activo |
+| 7 | Evaluar servicios anteriores | ⏳ Pendiente | Jellyfin ya está incorporado; queda revisar Jellyseerr, Sonarr, Transmission, Kavita, Calibre, Firefly III y otros; Wallos se mantiene activo |
 | 8 | Backups | ⏳ Pendiente | Diseñar estrategia de respaldo, retención y restauración |
 
 ### Referencias de seguimiento en `tudo`
@@ -74,7 +74,7 @@ El estado de cada bloque se mantiene pendiente mientras exista alguna tarea o su
 
 | Mejora | Estado | Nota |
 |---|---|---|
-| Actualizar monitores de Uptime Kuma | Completado | Todos los monitores activos en verde. Immich y Nextcloud se comprueban mediante monitores separados por las rutas pública y LAN; las demás interfaces web se comprueban por LAN. MariaDB conserva su monitor y Jellyfin no está desplegado, por lo que su monitor permanece pausado. |
+| Actualizar monitores de Uptime Kuma | Completado | Todos los monitores activos en verde. Immich y Nextcloud se comprueban mediante monitores separados por las rutas pública y LAN; las demás interfaces web se comprueban por LAN. MariaDB conserva su monitor y Jellyfin está desplegado sin monitor activo, por lo que su monitor heredado permanece pausado. |
 
 ---
 
@@ -185,6 +185,15 @@ Steren no presenta exposición pública IPv4 confirmada; UPnP quedó deshabilita
 en el Steren y se conservaron las redirecciones internas existentes. El
 registro WAN del ISP estaba deshabilitado y la sustitución del hardware de red
 se pospone como mejora futura.
+
+### 2026-11 — Jellyfin
+
+**Cambio:** Se desplegó Jellyfin en el Nodo 103 y se configuró `jf.mdxlab.dev`
+como acceso exclusivo de la LAN mediante Nginx Proxy Manager.
+
+**Resultado:** El servicio utiliza el puerto `8096`; la biblioteca multimedia se
+monta en `/media` como solo lectura y la configuración permanece en el HDD del
+homelab. No se añadió al Cloudflare Tunnel.
 
 ---
 

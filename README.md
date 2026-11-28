@@ -48,6 +48,7 @@ La información técnica detallada y vigente se mantiene en la documentación de
 | Nginx Proxy Manager | Reverse proxy y certificados TLS | LAN |
 | FileBrowser Quantum | Gestión web de archivos | LAN |
 | Homarr | Dashboard del homelab | LAN |
+| Jellyfin | Servidor multimedia | LAN |
 | Vaultwarden | Gestor de contraseñas | LAN |
 | Stalwart | Servidor de correo / SMTP central | Interno |
 | Cloudflared | Cloudflare Tunnel | Infraestructura |
