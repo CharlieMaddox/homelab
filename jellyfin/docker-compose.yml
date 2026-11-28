@@ -9,9 +9,6 @@ services:
       - type: bind
         source: /mnt/hdd/media
         target: /media
-      - type: bind
-        source: /mnt/hdd/media
-        target: /media
         read_only: true
     ports:
       - 8096:8096
