@@ -1,0 +1,16 @@
+services:
+  dockge:
+    image: louislam/dockge:1
+    container_name: dockge
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      DOCKGE_STACKS_DIR: ${STACKS_DIR:?Set STACKS_DIR to the server path containing the Compose stacks}
+      PUID: ${PUID:?Set PUID to the UID that owns the Compose stacks}
+      PGID: ${PGID:?Set PGID to the GID that owns the Compose stacks}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /mnt/hdd/data_services/dockge/appdata:/app/data
+      # Keep the host and container paths identical so Compose references work.
+      - "${STACKS_DIR:?Set STACKS_DIR to the server path containing the Compose stacks}:${STACKS_DIR:?Set STACKS_DIR to the server path containing the Compose stacks}"
